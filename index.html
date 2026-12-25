@@ -100,7 +100,7 @@ figcaption{padding:12px 0;font-size:.95em}
 /* Закат повторяет асимметрию обложки. Меняем оттенок теней, сохраняя свет пламени. */
 #aroma{isolation:isolate;position:relative;background:#19190f;color:#fff9e9;overflow:hidden;padding:7vw var(--edge);min-height:56vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .sky,.sky:after{position:absolute;inset:0;z-index:-1;content:""}
-.sky{background:url(photos/dusk.png) center 52%/cover}
+.sky{overflow:hidden}
 @property --tone{syntax:"<color>";inherits:true;initial-value:#444936}
 #aroma{transition:--tone .85s}
 .sky:after{background:linear-gradient(90deg,var(--tone),transparent 82%);opacity:.72}
@@ -131,8 +131,8 @@ body:has(dialog[open]){overflow:hidden}
 .detail{display:grid;grid-template-columns:46% 1fr;align-items:center}
 .detail figure{background:#e9e3da;position:relative;align-self:stretch}
 #photo{position:absolute;inset:0;object-fit:contain}
-#angle,#close{position:absolute;background:var(--paper);padding:10px 16px;min-height:44px;z-index:1}
-#angle{left:16px;bottom:16px}
+#close{position:absolute;background:var(--paper);padding:10px 16px;min-height:44px;z-index:1}
+
 #close{top:8px;right:8px;font-size:28px;line-height:1}
 .copy{display:grid;justify-items:start;gap:16px;padding:58px 9% 40px;min-height:510px;align-content:center}
 .copy h2{font-size:clamp(34px,3.5vw,58px)}
@@ -208,7 +208,7 @@ figcaption{font-size:14px}
 #mini h2{font-size:19vw}
 #mini .link{align-self:flex-start;text-align:left}
 #aroma{padding-top:66vw;text-align:center;align-items:center}
-.sky{background:linear-gradient(transparent 40vw,#19190f 66vw),url(photos/dusk.png) 100% -10vw/135% auto no-repeat}
+
 .sky:after{background:linear-gradient(transparent 45vw,var(--tone))}
 #aroma h2{font-size:14vw;margin:24px 0 16px}
 #aroma h2.long{font-size:10.4vw}
@@ -225,7 +225,7 @@ footer .serif{font-size:16vw;margin-top:24px}
 .copy>*{max-width:100%;min-width:0}
 #source{gap:7px}
 #close{height:44px;width:44px;padding:0}
-#angle{left:8px;bottom:8px;font-size:14px}
+
 }
 @media(max-width:370px){
 #filters{gap:0 8px;font-size:14px}
@@ -297,14 +297,13 @@ figcaption .plain{flex:none}
 #aroma h2{font-size:8vw;margin:1.5vw 0 16px;line-height:1.18}
 #aroma h2.long{font-size:6.25vw}
 #aroma p{font-size:clamp(19px,2vw,40px);max-width:54vw}
-.sky:before{content:"";position:absolute;inset:0;background:var(--tone);mix-blend-mode:color;opacity:.72;mask-image:radial-gradient(ellipse 20% 39% at 75% 62%,transparent 35%,#000)}
+
 #orbit{width:168px;height:auto;margin:1.65vw 0 0}
 #cities{margin:1vw 0 1.6vw;gap:0 1.6vw}
 #cities button{white-space:nowrap}
 dialog{width:min(1020px,94vw);overscroll-behavior:contain}
 .detail figure{overflow:hidden}
-#photo{transition:scale .45s}
-#photo.compact{scale:.82}
+
 .copy{min-width:0;gap:18px;padding:60px 8% 44px}
 .copy h2{font-size:clamp(32px,3.25vw,52px);overflow-wrap:anywhere}
 #facts{width:100%;margin:0;font-size:.94em}
@@ -350,7 +349,7 @@ footer .serif{font-size:13vw}
 #aroma h2{font-size:13.6vw;margin:12px 0 16px}
 #aroma h2.long{font-size:9.75vw}
 #aroma p{max-width:100%;min-height:2.6em}
-.sky:before{mask-image:radial-gradient(ellipse 27vw 30vw at 66% 38vw,transparent,#000)}
+
 #orbit{margin:8px auto 18px}
 #cities{gap:0 16px;margin:0 auto 20px}
 .copy{display:flex;flex-direction:column;align-items:flex-start;padding:18px 20px 0;gap:10px}
@@ -375,11 +374,122 @@ dialog{scroll-padding-bottom:84px}
   #close{position:sticky;float:right;top:0;margin:0 0 -44px -50px;z-index:3}
   .detail figure{position:sticky;top:0;height:92svh;max-height:100%}
 }
+/* Движение солнца и тени ветвей */
+.journey{position:fixed;inset:0 0 auto;height:14px;z-index:5;pointer-events:none;opacity:.86;transition:opacity .6s}
+.journey:before,.journey:after{position:absolute;content:"";left:0;top:10px;height:1px;width:100%;background:linear-gradient(90deg,transparent,#a3815540 15% 85%,transparent)}
+.journey:after{width:var(--progress);background:linear-gradient(90deg,transparent,var(--sun-color))}
+.journey i{position:absolute;left:clamp(7px,var(--progress),100% - 7px);top:10px;border-radius:50%;width:9px;height:9px;background:var(--sun-color);box-shadow:0 0 10px 2px #ffc16760;transform:translate(-50%,calc(-50% + var(--height)))}
+.journey.night{opacity:0}
+.time{margin-bottom:20px}
+.hero .bough{position:absolute;right:-6%;top:-9%;width:58%;height:auto;fill:#181209;stroke:#181209;opacity:.36;mix-blend-mode:multiply;filter:blur(8px);transform-origin:90% 0;animation:breeze 21s infinite alternate ease-in-out;mask-image:linear-gradient(124deg,transparent 15%,black 44%,black 80%)}
+.bough>g{transform-origin:90% 0;animation:leaves 9s infinite alternate ease-in-out}
+@keyframes breeze{0%{transform:translate(1%,1%) rotate(-4deg);opacity:.2}56%{transform:translate(-3%,4%) rotate(2deg);opacity:.39}100%{transform:translate(-6%,2%) rotate(4deg);opacity:.3}}
+@keyframes leaves{0%,100%{transform:rotate(-1deg)}40%{transform:rotate(2deg)}72%{transform:rotate(.4deg)}}
+.collection figure:after,.gold:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(136deg,#ffdea1,transparent 60%);opacity:var(--warmth);mix-blend-mode:soft-light}
+.pair picture{display:block;height:100%}
+.pair img{object-position:center}
+.frame{isolation:isolate}
+.frame img{position:absolute;inset:0;pointer-events:none}
+.frame .outgoing{z-index:1}
+#feature figure:after{z-index:2;pointer-events:none}
+#feature figure{background:linear-gradient(120deg,transparent,#ffffff0a)}
+#feature{transition:background-color .85s ease}
+#feature .chapter{width:100%;padding-right:3vw}
+#count{margin-left:auto}
+#feature h2.long-name{font-size:11.5cqi;white-space:normal;text-wrap:balance;line-height:1.16}
+#feature .paging{width:100%;padding-right:3vw;gap:14px}
+#plates{display:flex;flex:1;max-width:320px;margin-right:auto}
+#plates button{height:44px;flex:1;display:grid;align-items:center;min-width:24px;padding:0 2px}
+#plates button:after{content:"";background:currentColor;opacity:.36;height:1px;transition:opacity .4s,transform .4s}
+#plates button:is([aria-pressed=true],:hover):after{opacity:1;transform:scaleY(3)}
+#feature [aria-live]{min-height:17vw;display:flex;flex-direction:column;justify-content:center}
+#feature .feature-copy>div:nth-child(2){width:100%}
+#feature .next{flex:none}
+.gold{position:relative;overflow:hidden}
+.gold:after{opacity:.55;background:linear-gradient(115deg,transparent 15%,#ffb74770 45%,transparent 62%);background-size:170% 100%;animation:evening 13s ease-in-out alternate infinite}
+@keyframes evening{to{background-position:100% 0}}
+#mini #miniDetail{position:absolute;inset:0;height:100%;object-fit:contain;background:#e6d6bc}
+#mini{background:linear-gradient(110deg,#ede9d9,#efdfc5)}
+/* Отдельный свет для каждого города */
+.sky img{object-position:72% 50%}
+.sky:after{z-index:2;background:linear-gradient(90deg,var(--tone),#100e0950 46%,transparent 67%);opacity:.78}
+.sky i{position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(ellipse 10% 18% at 74% 44%,#ffb74c70,transparent);mix-blend-mode:screen;animation:wick 4.7s ease-in-out alternate infinite}
+@keyframes wick{0%,32%,78%{opacity:.28}17%,60%{opacity:.53}100%{opacity:.65}}
+#aroma{min-height:57vw}
+#aroma h2{font-size:7.6vw}
+#aroma [aria-live]{min-height:15vw;display:grid;align-content:center}
+#aroma h2.long{font-size:6vw}
+#cities{max-width:55vw}
+#cities button{font-weight:500}
+.gift-view{position:relative;isolation:isolate}
+#gift .gift-view img{aspect-ratio:4/5;max-height:none;object-fit:contain;background:#282719}
+#realGift{position:absolute;bottom:14px;left:14px;background:var(--paper);font-size:14px;min-height:44px;padding:8px 16px}
+#gift{background:linear-gradient(125deg,#d4bd99,#f1e8d9 55%)}
+/* Галерея карточки и просмотр в полном размере */
+#enlarge{display:block;position:absolute;inset:0 0 52px;width:100%;cursor:zoom-in}
+#enlarge:after{content:"";position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 44% 42%,transparent 5px,#3c392c 5px 6px,transparent 6.5px),linear-gradient(45deg,transparent 43%,#3c392c 43% 57%,transparent 57%) 19px 19px/7px 7px no-repeat,#faf9f0e8}
+#angles{position:absolute;inset:auto 0 0;min-height:52px;justify-content:center;gap:clamp(8px,1.4vw,24px);background:#eee9df;font-size:clamp(12px,1.13vw,15px)}
+#angles button{white-space:nowrap}
+#enlarge:focus-visible{outline-offset:-4px}
+#zoom{width:100%;max-width:none;height:100%;max-height:none;margin:0;background:#13150e;color:white;cursor:zoom-out}
+#zoom img{object-fit:contain}
+#zoom button{position:absolute;right:16px;top:16px;min-width:48px;min-height:48px;font:30px/1 Manrope;background:#151811b8;border-radius:50%}
+@media(min-width:761px) and (max-width:980px){
+  #feature .chapter{gap:12px}
+  #feature .solar{width:92px}
+  #feature .paging{gap:8px}
+  #aroma{padding-block:5vw}
+  #aroma [aria-live]{min-height:20vw}
+}
+@media(max-width:760px){
+  .time{margin-bottom:10px;gap:16px}
+  .time .solar{width:84px}
+  #shop{padding-top:36px}
+  .hero .bough{width:96%;right:-12%;top:-9%;filter:blur(5px)}
+  .hero figure:after{opacity:.28}
+  #feature .chapter{padding:0}
+  #feature figure{height:min(113vw,78svh);min-height:86vw}
+  #feature .feature-copy{gap:16px;container-type:inline-size}
+  #feature h2.long-name{font-size:10vw}
+  #feature [aria-live]{min-height:calc(21vw + 74px)}
+  #feature .paging{position:static;padding:0;gap:10px}
+  #feature .paging #plates{min-width:0}
+  #feature .paging #plates button{min-width:0}
+  #feature .next{width:44px;height:44px}
+  #feature .feature-copy>div:nth-child(2){position:relative}
+  #feature .chapter .solar{width:clamp(64px,21vw,100px)}
+  #aroma{padding-top:calc(95vw + 12px);background:color-mix(in srgb,var(--tone) 60%,#0e100b)}
+  .sky{height:99vw}
+  .sky img{object-position:right center}
+  .sky:after{background:linear-gradient(transparent 76%,color-mix(in srgb,var(--tone) 60%,#0e100b) 100%);opacity:1}
+  .sky i{background:radial-gradient(ellipse 17% 15% at 54% 44%,#ffbd5b78,transparent)}
+  #aroma [aria-live]{min-height:calc(17vw + 85px);width:100%}
+  #aroma h2{font-size:13vw}
+  #aroma h2.long{font-size:9.6vw}
+  #cities{max-width:100%}
+  #gift .gift-view img{max-height:none}
+  #gift{gap:24px}
+  .detail figure.album{height:clamp(200px,36svh,360px)}
+  #angles{font-size:clamp(12px,3.55vw,15px);gap:clamp(9px,3vw,20px)}
+}
+@media(max-width:410px){
+  #feature .paging{flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+  #feature .paging #plates{flex:0 0 100%;max-width:none}
+}
+@media(max-height:460px) and (max-width:760px){
+  .detail figure.album{height:clamp(144px,47svh,200px)}
+  .order-bar{position:static}
+  dialog{scroll-padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey{display:none}
+}
 </style></head>
 <body id="top">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
 <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
 </defs></svg>
+<div class="journey" aria-hidden="true"><i></i></div>
 <header>
 <button id="menu" aria-expanded="false" aria-controls="links">Меню</button>
 <nav id="links"><a href="#shop">Средства</a><a href="#guide">Подбор</a><a href="#aroma">Свечи</a><a href="#gift">Подарки</a><a class="mobile" href="#order">Заказ и доставка</a></nav>
@@ -388,12 +498,28 @@ dialog{scroll-padding-bottom:84px}
 </header>
 <main>
 <section class="hero">
-<figure><img src="photos/hero.png" alt="Гель для посуды «Нежный» и спрей «Свежесть»" fetchpriority="high"></figure>
+<figure><img src="photos/hero.png" alt="Гель для посуды «Нежный» и спрей «Свежесть»" fetchpriority="high">
+<svg class="bough" viewBox="0 0 760 500" aria-hidden="true">
+<defs>
+<path id="leaf" d="M0 0Q33-27 90-6Q51 17 0 0"/>
+<g id="twig"><path d="M0 0Q70 19 180-4" fill="none" stroke-width="3"/>
+<use href="#leaf" transform="translate(30 5) rotate(-52)"/>
+<use href="#leaf" transform="translate(47 8) rotate(45) scale(.8)"/>
+<use href="#leaf" transform="translate(90 8) rotate(-32)"/>
+<use href="#leaf" transform="translate(114 7) rotate(31) scale(.9)"/>
+<use href="#leaf" transform="translate(157 0) rotate(-10) scale(.9)"/></g></defs>
+<g><path d="M813-10Q588 168 452 340" fill="none" stroke-width="7"/>
+<use href="#twig" transform="translate(700 80) rotate(173)"/>
+<use href="#twig" transform="translate(650 126) rotate(79) scale(1.13)"/>
+<use href="#twig" transform="translate(560 219) rotate(169) scale(1.2)"/>
+<use href="#twig" transform="translate(475 312) rotate(127) scale(.92)"/></g>
+<use href="#twig" transform="translate(380 -20) rotate(130) scale(1.24)"/>
+</svg></figure>
 <div class="intro"><h1>VIRIDIS ECO</h1><p>Средства для уборки и стирки из Краснодара</p>
 <a class="action" href="#shop">Выбрать средство</a></div>
-<div class="horizon"><span data-solar></span><small>Краснодар</small></div>
+<div class="horizon"><span data-solar></span><small>Утро · Краснодар</small></div>
 </section>
-<section id="shop">
+<section id="shop"><div class="chapter time"><small>День</small><span data-solar></span></div>
 <div class="row"><h2>Средства для дома</h2><div id="filters" class="controls" role="group" aria-label="Назначение"></div></div>
 <div class="shelf">
 <div class="collection"><figure><img src="photos/daylight.png" alt="«Нежный» и «Свежесть» у кухонного окна" loading="lazy"><img class="preview" alt=""></figure>
@@ -402,22 +528,22 @@ dialog{scroll-padding-bottom:84px}
 <noscript><a href="https://t.me/viridiseco1">Каталог в Telegram</a></noscript>
 </section>
 <section id="feature" aria-label="Фотосерия средств">
-<figure><img id="scene" src="photos/37.jpg" alt=""></figure>
+<figure class="frame"><img id="scene" loading="lazy" src="photos/room-0.webp" alt=""></figure>
 <div class="feature-copy"><div class="chapter"><small>В фокусе</small><span data-solar></span><span id="count"></span></div>
 <div><div aria-live="polite"><h2 id="title"></h2><p id="subtitle"></p></div><button id="explore" class="link" aria-haspopup="dialog">О средстве</button></div>
-<div class="paging"><button class="next prev" aria-label="Предыдущее средство"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button><button class="next" aria-label="Следующее средство"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button></div></div>
+<div class="paging"><div id="plates" role="group" aria-label="Выбрать кадр"></div><button class="next prev" aria-label="Предыдущее средство"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button><button class="next" aria-label="Следующее средство"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button></div></div>
 </section>
 <section id="guide"><div><small>Наука домашнего уюта</small><h2>Что нужно<br>очистить?</h2>
 <div id="tasks" role="group" aria-label="Поверхность или задача"></div></div>
 <div class="answer"><img id="choice" alt=""><div aria-live="polite"><h3 id="recommend"></h3><p id="tip"></p></div><button id="more" class="link" aria-haspopup="dialog">О средстве</button></div></section>
-<section id="mini"><img loading="lazy" src="photos/mini-sun.png" alt="Три миниатюры спреев по 100 мл"><div><div class="chapter"><small>На пробу</small><span data-solar></span></div><h2>100 мл</h2><p>Три средства в миниатюре<br><button data-item="0">«Свежесть»</button>, <button data-item="1">«АнтиЖир»</button> и <button data-item="3">«Блеск»</button>.</p><a id="sample" class="link">Уточнить наличие миниатюр</a></div></section>
-<section id="aroma"><div class="sky"></div><small>Коллекция свечей</small>
+<section id="mini"><figure class="gold"><img loading="lazy" src="photos/mini-sun.png" alt="Три миниатюры спреев по 100 мл"><img id="miniDetail" alt="" hidden></figure><div><div class="chapter"><small>Золотой час</small><span data-solar></span></div><h2>100 мл</h2><p>Три средства на пробу<br><button data-item="0">«Свежесть»</button>, <button data-item="1">«АнтиЖир»</button> и <button data-item="3">«Блеск»</button>.</p><a id="sample" class="link">Уточнить наличие миниатюр</a></div></section>
+<section id="aroma"><div class="sky frame"><img id="evening" loading="lazy" src="photos/city-2.webp" alt=""><i aria-hidden="true"></i></div><small>Вечер · Коллекция свечей</small>
 <svg id="skyline" aria-hidden="true" viewBox="0 0 220 65"><path d="M1 59h218M25 63h170"/><path id="landmark"/></svg>
 <div aria-live="polite"><h2 id="city"></h2><p id="notes"></p></div>
 <div id="orbit" data-solar></div>
 <div id="cities" class="controls" role="group" aria-label="Аромат свечи"></div>
 <a id="candle" class="link">Уточнить наличие свечи</a></section>
-<section id="gift"><img src="photos/41.jpg" alt="Пример новогоднего набора с открыткой и миниатюрами" loading="lazy">
+<section id="gift"><figure class="gift-view"><img src="photos/pack-4.webp" alt="Новогодний набор с открыткой и миниатюрами" loading="lazy"><button id="realGift" type="button" aria-pressed="false">Фото набора из каталога</button></figure>
 <div><small>Сезонная коллекция</small><h2>В подарок</h2><p>В новогоднем наборе — четыре миниатюры спреев, крем-баттер для рук и мыло в форме снежинки. На открытке можно оставить своё поздравление.</p>
 <a class="link" href="https://t.me/viridis_eco/1762">Рассмотреть набор</a>
 <a class="link" id="offer">Уточнить, какие наборы есть сейчас</a></div></section>
@@ -431,7 +557,7 @@ dialog{scroll-padding-bottom:84px}
 </section></main>
 <footer><nav><a href="#shop">Средства</a><a href="https://t.me/viridis_eco">Telegram</a><a href="https://vk.ru/viridis_eco">ВКонтакте</a><a href="#top">Наверх</a></nav><div class="serif" aria-hidden="true">VIRIDIS ECO</div></footer>
 <dialog aria-labelledby="name"><button id="close" aria-label="Закрыть">×</button><div class="detail">
-<figure><img id="photo" alt=""><button id="angle"></button></figure>
+<figure class="album"><button id="enlarge" aria-label="Увеличить фотографию" aria-haspopup="dialog"><img id="photo" alt=""></button><div id="angles" class="controls" role="group" aria-label="Фотографии средства"></div></figure>
 <div class="copy"><small id="kind"></small><h2 id="name"></h2><dl id="facts">
 <div><dt>Назначение</dt><dd id="description"></dd></div>
 <div><dt>Ароматы</dt><dd id="scent"></dd></div>
@@ -441,6 +567,7 @@ dialog{scroll-padding-bottom:84px}
 </dl>
 <a id="regular" hidden class="link"></a><a id="source" class="link">Подробнее в Telegram</a>
 <div class="order-bar"><a class="action" id="ask">Уточнить цену и наличие</a></div></div></div></dialog>
+<dialog id="zoom" aria-label="Фотография крупным планом"><button aria-label="Закрыть фотографию">×</button><img alt=""></dialog>
 <script>
 const products=[
  ['fresh','Свежесть','Для индукционных панелей и фасадов','Кухня','Для индукционных панелей, зеркал и кухонных фасадов. Ароматы на выбор — пихта, бергамот и чайное дерево.','100 и 500 мл',37],
@@ -462,7 +589,37 @@ const cities=[
 const $=selector=>document.querySelector(selector)
 const chat=subject=>'https://t.me/k_gyrdymova?text='+encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, цену и наличие. Меня интересует '+subject+'.')
 const picture=i=>'photos/'+products[i][0]+'.png'
-const original=i=>'photos/'+products[i][6]+'.jpg'
+const original=i=>products[i][6]===1543?'photos/travel-original.jpg':'photos/'+products[i][6]+'.jpg'
+const room=i=>'photos/room-'+i+'.webp'
+const smallPacks={0:0,1:1,3:2,4:3}
+const pack=(i,size)=>size==='100 мл'||size==='250 мл'?'photos/pack-'+smallPacks[i]+'.webp':picture(i)
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+// Только последняя запрошенная фотография может заменить текущую.
+function develop(img,path,alt=''){
+  img.dataset.target=path
+  img.alt=alt
+  if(img.getAttribute('src')===path)return
+  const swap=()=>{
+    if(img.dataset.target!==path)return
+    const old=img.cloneNode(false)
+    old.removeAttribute('id')
+    old.removeAttribute('loading')
+    old.alt=''
+    old.className='outgoing'
+    img.src=path
+    if(reduced.matches||!old.getAttribute('src'))return
+    const frame=img.parentElement
+    frame.querySelector('.outgoing')?.remove()
+    img.after(old)
+    const anim=old.animate([{opacity:1},{opacity:0}],{duration:760,easing:'ease-in-out'})
+    anim.onfinish=()=>old.remove()
+    img.animate([{transform:'scale(1.045)'},{transform:'scale(1)'}],{duration:1250,easing:'cubic-bezier(.2,.7,.25,1)'})
+  }
+  const next=new Image()
+  next.onload=swap
+  next.onerror=()=>{if(img.dataset.target===path)img.alt='Фотография недоступна'}
+  next.src=path
+}
 function fade(element){
   element.classList.remove('change')
   void element.offsetWidth
@@ -493,27 +650,20 @@ function show(i,mini=false){
   $('#limit').parentElement.hidden=i!==1
   $('#limit').textContent=i===1?'Не подходит для индукционных панелей.':''
   const formats=i===1?['Спрей','100 мл']:size.includes(' и ')?size.replace(' мл','').split(' и ').map(x=>x+' мл'):[size]
-  const volume=$('#volume'), photo=$('#photo'), angle=$('#angle')
+  const volume=$('#volume'), photo=$('#photo')
   volume.parentElement.hidden=!size
   $('#unit').textContent=i===5?'Масса':i===1?'Формат':'Объём'
-  let selected, real
-  function renderPhoto(){
-    const sample=selected==='100 мл'
-    photo.src=real?original(i):sample?'photos/mini-sun.png':picture(i)
-    photo.alt=sample&&!real?'Миниатюры по 100 мл — Свежесть, АнтиЖир и Блеск':name
-    photo.classList.toggle('compact',!real&&selected==='250 мл')
-    angle.hidden=id===1543
-    angle.textContent=real?(sample?'Миниатюры':'Студийный кадр'):'Фото из каталога'
-    fade(photo)
-  }
-  angle.onclick=()=>{real=!real;renderPhoto()}
   function update(value){
-    selected=value
-    real=false
-    const subject='«'+name+'»'+(id===1543?', дорожный формат':'')+(value&&value!=='Спрей'?', '+value:'')
+    const files=[pack(i,value),room(i),original(i)]
+    const labels=['Упаковка','В интерьере','Оригинал']
+    controls($('#angles'),labels,0,j=>{
+      photo.src=files[j]
+      photo.alt=name+' · '+labels[j]+(!j&&value?' · '+value:'')
+      fade(photo)
+    })
+    const subject='«'+name+'»'+(id===1543?', дорожный формат':'')+(value==='Спрей'?', спрей':value?', '+value:'')
     $('#ask').href=chat(subject)
     $('#ingredients').href='https://t.me/k_gyrdymova?text='+encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, состав средства '+subject+'.')
-    renderPhoto()
   }
   const initialFormat=mini?'100 мл':'500 мл'
   if(formats.length>1) controls(volume,formats,Math.max(0,formats.indexOf(initialFormat)),index=>update(formats[index]))
@@ -526,6 +676,21 @@ function show(i,mini=false){
   }
   modal.showModal()
   modal.scrollTop=0
+}
+const zoom=$('#zoom')
+$('#enlarge').onclick=()=>{
+  const large=zoom.querySelector('img')
+  large.src=$('#photo').src
+  large.alt=$('#photo').alt
+  zoom.showModal()
+}
+zoom.onclick=()=>zoom.close()
+$('#realGift').onclick=e=>{
+  const real=e.currentTarget.getAttribute('aria-pressed')!=='true'
+  e.currentTarget.setAttribute('aria-pressed',String(real))
+  e.currentTarget.textContent=real?'Вернуться к композиции':'Фото набора из каталога'
+  $('.gift-view img').src=real?'photos/41.jpg':'photos/pack-4.webp'
+  fade($('.gift-view img'))
 }
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal) modal.close()}
@@ -551,7 +716,7 @@ function present(i){
     preview.classList.add('on')
     caption.innerHTML='<b>0'+(i+1)+' / 08  ·  '+name+'</b><span>'+kind+'</span>'
   }
-  frame.src=i===5?'photos/bum-sun.png':i<6?original(i):picture(i)
+  frame.src=room(i)
 }
 $('#grid').addEventListener('pointerleave',()=>present(-1))
 $('#grid').addEventListener('focusout',e=>{if(!$('#grid').contains(e.relatedTarget))present(-1)})
@@ -565,8 +730,7 @@ controls($('#filters'),groups,0,index=>{
     const card=document.createElement('button')
     card.className=i===7?'card long':'card'
     card.setAttribute('aria-haspopup','dialog')
-    card.innerHTML='<span class="pair"><img loading="lazy" alt="" src="'+picture(i)+'">'+
-      '</span><strong>'+name+'</strong><span class="info">'+kind+(size?' · '+size:'')+'</span>'
+    card.innerHTML='<span class="pair"><picture><source media="(max-width:840px), (hover:none)" srcset="'+room(i)+'"><img loading="lazy" alt="" src="'+picture(i)+'"></picture></span><strong>'+name+'</strong><span class="info">'+kind+(size?' · '+size:'')+'</span>'
     const inspect=()=>{if(innerWidth>840)present(i)}
     card.onpointerenter=inspect
     card.onfocus=inspect
@@ -576,23 +740,33 @@ controls($('#filters'),groups,0,index=>{
   fade(grid)
 })
 let current=0
+const order=[0,4,2,5,3,1,6,7]
+const pigments=['#303820','#63432e','#203f36','#51483a','#463d30','#5a5142','#444c45','#654e3a']
+const plates=$('#plates')
+order.forEach((i,j)=>{
+  const button=document.createElement('button')
+  button.setAttribute('aria-label',products[i][1])
+  button.onclick=()=>feature(j-current)
+  plates.append(button)
+})
 function feature(step){
-  current=(current+step+6)%6
-  const i=[0,4,2,5,3,1][current]
-  $('#feature').style.backgroundColor=['#28321e','#654832','#314139','#463f34','#4c4940','#343825'][i]
-  $('#scene').src=i===5?'photos/bum-sun.png':original(i)
-  $('#title').textContent=products[i][1]
+  current=(current+step+order.length)%order.length
+  const i=order[current],name=products[i][1]
+  $('#feature').style.backgroundColor=pigments[i]
+  develop($('#scene'),room(i),name+' в интерьере')
+  $('#title').textContent=name
+  $('#title').classList.toggle('long-name',i>=6)
   $('#subtitle').textContent=products[i][2]
-  $('#count').innerHTML='<b>0'+(current+1)+'</b><span>06</span>'
-  $('#count').setAttribute('aria-label',(current+1)+' из 6')
+  $('#count').innerHTML='<b>0'+(current+1)+'</b><span>08</span>'
+  $('#count').setAttribute('aria-label',(current+1)+' из 8')
+  Array.from(plates.children).forEach((el,j)=>el.setAttribute('aria-pressed',String(current===j)))
   fade($('#count'))
   $('#explore').onclick=()=>show(i)
-  fade($('#scene'))
   fade($('#title').parentElement)
 }
 feature(0)
 $('.prev').onclick=()=>feature(-1)
-$('.paging button:last-child').onclick=()=>feature(1)
+$('.paging > button:last-child').onclick=()=>feature(1)
 let gesture
 $('#feature').addEventListener('pointerdown',e=>{
   if(e.isPrimary&&!e.target.closest('button'))gesture={x:e.clientX,y:e.clientY,id:e.pointerId}
@@ -613,7 +787,19 @@ controls($('#tasks'),tasks,0,i=>{
   $('#more').onclick=()=>show(i)
   fade($('#choice'))
 })
-for(const button of document.querySelectorAll('[data-item]')) button.onclick=()=>show(+button.dataset.item,true)
+for(const button of document.querySelectorAll('[data-item]')){
+  const i=+button.dataset.item
+  button.onclick=()=>show(i,true)
+  const detail=$('#miniDetail')
+  const focus=()=>{
+    detail.src=pack(i,'100 мл')
+    detail.hidden=false
+    fade(detail)
+  }
+  button.onfocus=focus
+  button.onpointerenter=e=>{if(e.pointerType==='mouse')focus()}
+  button.onpointerleave=button.onblur=()=>detail.hidden=true
+}
 $('#sample').href=chat('миниатюра средства объёмом 100 мл')
 $('#offer').href=chat('подарочный набор')
 // Линейные силуэты городов над названием свечи.
@@ -632,6 +818,8 @@ const skylines=[
 controls($('#cities'),cities.map(c=>c[0]),2,i=>{
   const [name,notes,tone]=cities[i]
   $('#aroma').style.setProperty('--tone',tone)
+  develop($('#evening'),'photos/city-'+i+'.webp','Свеча «'+name+'»')
+  $('#aroma').dataset.city=String(i)
   $('#landmark').setAttribute('d',skylines[i])
   fade($('#skyline'))
   $('#city').textContent=name
@@ -655,12 +843,18 @@ const motion=matchMedia('(prefers-reduced-motion:no-preference) and (min-width:8
 const photos=[$('.hero img'),$('.collection img')]
 const horizons=[...document.querySelectorAll('[data-solar]')].map((host,i)=>{
   host.innerHTML='<svg class="solar" viewBox="0 0 168 42" aria-hidden="true"><path d="M1 34H167M53 38H115M72 41H96"/><svg width="168" height="34" overflow="hidden"><g><circle r="10"/><path d="M0-15v-4M-15 0h-4M15 0h4M-10-10l-3-3M10-10l3-3M-10 10l-3 3M10 10l3 3"/></g></svg></svg>'
-  return {section:host.closest('section'),sun:host.querySelector('g'),phase:[0,.48,.76,1][i]}
+  return {section:host.closest('section'),sun:host.querySelector('g'),phase:[0,.24,.48,.76,1][i]}
 })
-const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const journey=$('.journey')
 function daylight(){
   const end=$('#aroma').getBoundingClientRect().top+scrollY
   const progress=Math.min(1,Math.max(0,scrollY/Math.max(1,end)))
+  const arc=Math.sin(Math.PI*progress)
+  journey.style.setProperty('--progress',100*progress+'%')
+  journey.style.setProperty('--height',(-6*arc)+'px')
+  journey.style.setProperty('--sun-color','hsl('+(35+12*arc-13*progress)+' 73% '+(64+12*arc)+'%)')
+  journey.classList.toggle('night',scrollY>end+$('#aroma').clientHeight*.6)
+  document.documentElement.style.setProperty('--warmth',String(.04+.2*Math.pow(progress,3)))
   for(const {section,sun,phase} of horizons){
     const rect=section.getBoundingClientRect()
     if(rect.top>innerHeight||rect.bottom<0)continue
