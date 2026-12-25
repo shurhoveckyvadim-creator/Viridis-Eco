@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viridis Eco — средства для дома из Краснодара</title>
+<link rel="preload" href="fonts/prata.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Prata;src:url(fonts/prata.ttf);font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope.ttf);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#272d20;--paper:#f8f7f0;--line:#31372940;--edge:5vw;--roman:Prata,Georgia,serif;--gap:1.55vw}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(16px,1.12vw,21px)/1.5 Manrope,Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.serif{font:400 5.3vw/.98 var(--roman);letter-spacing:-.048em;text-wrap:balance}
+h3{font-size:clamp(27px,2.4vw,48px)}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0;font:inherit}
+a,button{transition:color .25s,background-color .25s}
+:focus-visible{outline:3px solid #c47a28;outline-offset:3px;box-shadow:0 0 0 3px white}
+img,svg{display:block;width:100%;height:100%;object-fit:cover}
+svg{fill:none;stroke:currentColor;stroke-width:1.35}
+[hidden]{display:none!important}
+small,.label{font:600 clamp(11px,.84vw,16px)/1.4 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.16em}
+.arrow{width:1.35em;height:1.35em;transition:transform .35s;flex:none}
+.action,.link,.next{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px}
+.action{background:var(--ink);color:var(--paper);padding:17px 30px;gap:36px;font-weight:500;line-height:1.3}
+.action:hover{background:#53583e}
+.link{border-bottom:1px solid;padding:5px 0}
+:is(.action,.link):hover .arrow{transform:translate(3px,-3px)}
+.next{width:48px;height:48px;border:1px solid;border-radius:50%}
+.next:hover{color:var(--ink);background:var(--paper)}
+.prev .arrow{rotate:180deg}
+.down .arrow{rotate:90deg}
+header,footer nav,.row,.controls{display:flex;align-items:center;justify-content:space-between}
+header{position:absolute;inset:0 var(--edge) auto;height:clamp(80px,6.6vw,124px);z-index:3;color:white;border-bottom:1px solid #fff5;font-size:max(15px,1.05vw)}
+header nav{display:flex;gap:2.4vw;align-items:center}
+header a,footer a,#menu{display:flex;align-items:center;min-height:44px;gap:8px}
+nav a:hover,summary:hover,.plain:hover{text-decoration:underline;text-underline-offset:5px}
+.seal{width:clamp(44px,3.55vw,70px);aspect-ratio:1;position:absolute;left:50%;transform:translateX(-50%)}
+#menu,.mobile{display:none}
+/* Утро. Положение флаконов задаёт размер надписи. Небольшой запас вокруг кадра нужен для параллакса. */
+.hero{height:56.25vw;position:relative;background:#1a190e;color:#fffdf3;overflow:hidden;isolation:isolate}
+.hero figure{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero img{object-position:55% 52%;transform:translateY(var(--drift,0px)) scale(1.025);transform-origin:70% 50%}
+.intro{position:absolute;left:var(--edge);top:49%;transform:translateY(-46%)}
+h1{font-size:9.05vw;letter-spacing:-.065em;white-space:nowrap;line-height:.96;margin-left:-.04em}
+.intro p{font-size:clamp(17px,1.43vw,32px);font-weight:350;margin:1.35vw 0 2.6vw}
+.intro .action{background:var(--paper);color:var(--ink)}
+.intro .action:hover{background:#e5dfc7}
+.intro .arrow{rotate:45deg}
+.intro .action:hover .arrow{transform:translateX(5px)}
+.horizon{position:absolute;bottom:2.4vw;left:var(--edge);display:flex;align-items:center;gap:16px;text-shadow:0 1px 5px #000}
+
+.hero .next{position:absolute;right:var(--edge);bottom:2.2vw;background:#1a190e44;color:white}
+.hero .next:hover{background:#1a190e}
+/* Коллекция и каталог читаются вместе. Рядом с похожими спреями оставляем живой общий план. */
+#shop{padding:7vw var(--edge)}
+#shop>.row{align-items:baseline;margin-bottom:3vw;gap:2vw;flex-wrap:wrap}
+.controls{justify-content:flex-start;gap:2vw;flex-wrap:wrap}
+.controls button{min-height:44px;position:relative}
+.controls button:after{content:"";position:absolute;inset:auto 0 4px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .25s}
+.controls :is([aria-pressed=true],button:hover):after{transform:scaleX(1)}
+.shelf{display:grid;grid-template-columns: .89fr 1.11fr;gap:3vw;align-items:start}
+.collection{position:sticky;top:3vh}
+.collection figure{height:min(53vw,84vh);min-height:34vw;overflow:hidden}
+.collection img{object-position:50% 70%;transform:translateY(var(--drift,0px)) scale(1.06)}
+figcaption{padding:12px 0;font-size:.95em}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3vw var(--gap)}
+.plain{display:inline-flex;align-items:center;min-height:44px}
+#filters button{min-width:32px}
+.card{text-align:left;align-self:start;display:block;width:100%;min-width:0}
+.pair{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#ece7df}
+.pair img{position:absolute;inset:0;transition:transform .9s}
+.card:is(:hover,:focus-visible) img{transform:scale(1.035)}
+.card strong{display:flex;align-items:center;justify-content:space-between;font:400 clamp(23px,2.15vw,46px)/1.08 var(--roman);letter-spacing:-.035em;margin:15px 0 7px;gap:5px}
+.card strong:after{content:"+";font:300 22px "Segoe UI",sans-serif}
+.card .info{display:block;color:#575c4c;font-size:.94em}
+.card:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+/* Имена продуктов становятся заголовками фотосерии. Смена только по выбору человека. */
+#feature{background:#28321e;color:var(--paper);display:grid;grid-template-columns:1fr 46%;position:relative;isolation:isolate;transition:background .65s}
+#feature figure{grid-column:2;grid-row:1;height:52vw;overflow:hidden;position:relative;z-index:-1}
+#feature figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#13190777,transparent 58%)}
+.feature-copy{padding:5vw 0 5vw var(--edge);grid-row:1;grid-column:1;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0}
+#feature h2{font-size:clamp(64px,12.4vw,400px);letter-spacing:-.055em;line-height:1.12;text-shadow:0 2px 30px #151b091a;white-space:nowrap;margin-left:-.035em}
+#feature p{font-size:1.2em;margin:1vw 0 2vw}
+.paging{display:flex;gap:20px;align-items:center;font-variant-numeric:tabular-nums}
+#guide{padding:8vw var(--edge);display:grid;grid-template-columns:1fr 48%;align-items:center;gap:5vw}
+#guide h2,#gift h2,#order h2{margin:1.5vw 0 2.5vw}
+#tasks{display:grid;gap:0;max-width:560px}
+#tasks button{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;text-align:left;align-items:center;padding:15px 0;gap:10px;font-size:1.1em}
+#tasks button:first-child{border-top:1px solid var(--line)}
+#tasks .arrow{opacity:0}
+#tasks :is([aria-pressed=true],button:hover) .arrow{opacity:1}
+#tasks [aria-pressed=true]{font-weight:600}
+.answer{background:#efeae1;text-align:center;padding:2vw 3vw 3vw}
+.answer img{width:52%;aspect-ratio:4/5;height:auto;margin:auto;mix-blend-mode:multiply}
+.answer p{max-width:38ch;margin:12px auto}
+/* Низкий боковой свет связывает дневную съёмку с закатом. У всех флаконов оставляем запас под обрезку. */
+#mini{display:grid;grid-template-columns:52% 1fr;align-items:center;gap:6vw;background:#ece7d9}
+#mini img{height:auto;aspect-ratio:4/3}
+#mini>div{padding:32px var(--edge) 32px 0}
+#mini .link{margin-top:22px}
+#mini h2{margin-top:16px}
+#mini h2{font-size:8vw;font-style:italic}
+#mini p{margin:12px 0 0}
+#mini button{min-height:44px;text-decoration:underline;text-underline-offset:5px}
+/* Закат повторяет асимметрию обложки. Меняем оттенок теней, сохраняя свет пламени. */
+#aroma{isolation:isolate;position:relative;background:#19190f;color:#fff9e9;overflow:hidden;padding:7vw var(--edge);min-height:56vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.sky,.sky:after{position:absolute;inset:0;z-index:-1;content:""}
+.sky{background:url(photos/dusk.png) center 52%/cover}
+@property --tone{syntax:"<color>";inherits:true;initial-value:#444936}
+#aroma{transition:--tone .85s}
+.sky:after{background:linear-gradient(90deg,var(--tone),transparent 82%);opacity:.72}
+#aroma h2{font-size:10vw;margin:3vw 0 1vw}
+#aroma h2.long{font-size:6.7vw}
+#aroma p{font:italic clamp(22px,2.4vw,54px)/1.2 var(--roman)}
+#orbit{width:135px;height:34px;margin:2.4vw 0 0;opacity:.9}
+#cities{margin:2vw 0;gap:0 2vw;max-width:56vw}
+#gift{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:7vw;padding:7vw var(--edge);background:#eee9dc}
+#gift img{height:auto;max-height:47vw;object-position:center}
+#gift p{max-width:37ch;margin-bottom:20px}
+#gift a{display:flex;width:fit-content;margin-top:8px}
+#order{padding:7vw var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;padding:21px 0;font-size:1.15em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:300 24px/1 "Segoe UI",sans-serif}
+details[open] summary:after{content:"−"}
+details p{max-width:52ch;margin:0 0 25px}
+details a{text-decoration:underline}
+footer{background:#202718;color:var(--paper);padding:4vw var(--edge);overflow:hidden}
+footer nav{gap:20px;flex-wrap:wrap;border-bottom:1px solid #fff5;padding-bottom:24px}
+footer .serif{font-size:16.5vw;white-space:nowrap;text-align:center;letter-spacing:-.065em;margin-top:3vw;line-height:1}
+dialog{background:var(--paper);color:inherit;border:0;padding:0;width:min(940px,94vw);max-height:92svh}
+dialog::backdrop{background:#111609a8}
+body:has(dialog[open]){overflow:hidden}
+.detail{display:grid;grid-template-columns:46% 1fr;align-items:center}
+.detail figure{background:#e9e3da;position:relative;align-self:stretch}
+#photo{position:absolute;inset:0;object-fit:contain}
+#angle,#close{position:absolute;background:var(--paper);padding:10px 16px;min-height:44px;z-index:1}
+#angle{left:16px;bottom:16px}
+#close{top:8px;right:8px;font-size:28px;line-height:1}
+.copy{display:grid;justify-items:start;gap:16px;padding:58px 9% 40px;min-height:510px;align-content:center}
+.copy h2{font-size:clamp(34px,3.5vw,58px)}
+.copy .action{gap:12px;padding:16px 18px}
+.copy .link{min-height:44px}
+@media(max-width:1050px){
+header nav{gap:1.6vw}header{font-size:14px}
+.hero{min-height:540px}
+.hero img{object-position:44% center}
+.intro p{max-width:37vw}
+.action{gap:18px;padding:14px 20px}
+.shelf{grid-template-columns:36% 1fr}
+#mini{grid-template-columns:48% 1fr;gap:4vw}
+#guide{gap:3vw}
+}
+@media(max-width:840px){
+#menu,.mobile{display:flex}
+#menu{align-items:center;gap:10px}
+#menu:before{content:"";width:21px;height:5px;border-block:1px solid}
+header nav,header nav:last-child a:first-child{display:none}
+header nav:last-child{display:flex}
+header.open{background:#1b1c11;inset:0 0 auto;padding-inline:var(--edge)}
+header.open nav:first-of-type{display:grid;position:absolute;inset:100% 0 auto;background:#1b1c11;padding:12px var(--edge) 24px;font-size:19px;gap:0;max-height:75svh;overflow:auto}
+.shelf{display:block}
+.collection{position:relative;top:0;margin-bottom:24px}
+.collection figure{height:51vw}
+.collection img{object-position:50% 77%}
+#grid{gap:32px 16px}
+#feature figure{height:62vw}
+#guide{grid-template-columns:1fr 1fr}
+.answer img{width:80%}
+#order{display:block}
+#order .action{margin:10px 0 32px}
+}
+@media(max-width:760px){
+:root{--edge:5.2vw}
+body{font-size:16px}
+h2{font-size:clamp(38px,9vw,62px)}
+header{height:66px}
+.seal{width:39px}
+header .arrow{width:16px}
+.hero{height:auto;min-height:0;padding:100px 0 0;display:flex;flex-direction:column;background:#19190e}
+.intro{position:static;transform:none;text-align:center;padding:0 var(--edge)}
+h1{font-size:16.1vw}
+.intro p{font-size:16px;max-width:29ch;margin:15px auto 20px;text-wrap:balance}
+.hero figure{position:relative;order:2;height:min(97vw,530px);margin-top:0;mask-image:linear-gradient(transparent,#000 13%)}
+.hero img{object-position:97% 50%}
+.hero .next,.horizon{display:none}
+#shop,#guide,#gift,#order,#aroma{padding:56px var(--edge)}
+#shop>.row{display:block;margin-bottom:22px}
+#filters{margin-top:15px;gap:0 16px;font-size:15px}
+.collection figure{height:67vw}
+.collection img{object-position:center 73%}
+figcaption{font-size:14px}
+#grid{gap:30px 12px}
+.card strong{font-size:clamp(20px,5.25vw,28px);margin-top:10px;overflow-wrap:anywhere}
+.card .info{font-size:14px;line-height:1.35}
+#feature{display:block}
+#feature figure{height:min(105vw,540px)}
+#feature figure:after{display:none}
+.feature-copy{padding:24px var(--edge) 32px;gap:12px}
+#feature h2{font-size:16.5vw}
+#feature p{font-size:16px;margin:6px 0}
+.paging{position:absolute;right:var(--edge);top:min(105vw,540px);margin-top:12px;gap:10px}
+.paging span{display:none}
+.next{height:44px;width:44px}
+#guide,#gift,#mini{display:flex;flex-direction:column;align-items:stretch;gap:28px}
+#guide h2,#gift h2,#order h2{margin:14px 0 22px}
+#tasks button{padding:13px 0;font-size:16px}
+.answer{padding:0 18px 22px}
+.answer img{width:min(52%,210px)}
+#mini{gap:0}
+#mini>div{padding:32px var(--edge) 42px}
+#mini h2{font-size:19vw}
+#mini .link{align-self:flex-start;text-align:left}
+#aroma{padding-top:66vw;text-align:center;align-items:center}
+.sky{background:linear-gradient(transparent 40vw,#19190f 66vw),url(photos/dusk.png) 100% -10vw/135% auto no-repeat}
+.sky:after{background:linear-gradient(transparent 45vw,var(--tone))}
+#aroma h2{font-size:14vw;margin:24px 0 16px}
+#aroma h2.long{font-size:10.4vw}
+#aroma p{min-height:2.5em}
+#orbit{margin:8px 0 16px}
+#cities{gap:0 18px;margin:0 auto 24px;max-width:none;justify-content:center}
+#gift img{max-height:95vw}
+footer{padding-block:32px}
+footer nav{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:15px}
+footer .serif{font-size:16vw;margin-top:24px}
+.detail{display:block}
+.detail figure{height:34svh}
+.copy{padding:22px;gap:12px;min-height:0}
+.copy>*{max-width:100%;min-width:0}
+#source{gap:7px}
+#close{height:44px;width:44px;padding:0}
+#angle{left:8px;bottom:8px;font-size:14px}
+}
+@media(max-width:370px){
+#filters{gap:0 12px}
+.card strong:after{display:none}
+
+#feature h2{font-size:16vw}
+}
+@media(prefers-reduced-motion:no-preference){
+.intro{animation:light .85s ease-out}
+.change{animation:light .48s ease-out}
+@keyframes light{from{opacity:.35;translate:0 9px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{transition:none!important;animation:none!important}
+}
+@media(max-width:840px){
+#shop{display:flex;flex-direction:column}
+#shop>.row,.shelf{display:contents}
+.collection{margin:20px 0 0}
+#filters{order:2;margin:8px 0 18px}
+#grid{order:3}
+#tasks button[aria-pressed=true]:after{content:attr(data-result);font-weight:400;font-style:italic}
+#tasks .arrow{display:none}
+#tasks button{flex-wrap:wrap}
+}
+@media(min-width:761px) and (max-width:950px){header{height:64px}.intro p{text-wrap:balance}.hero{min-height:0;height:60vw}.horizon{bottom:1.4vw}.intro p{margin:12px 0 16px}}
+@media(max-width:760px){.hero img{object-position:100% 50%;transform:none}.collection img{transform:none}.hero figure{height:97vw}}
+/* Солнечный свет и линия горизонта */
+h1{font-size:7.65vw;letter-spacing:-.018em}
+h2,h3,.copy h2{line-height:1.15;letter-spacing:-.03em}
+.intro p{font-weight:450}
+footer .serif{font-size:13.45vw;letter-spacing:-.022em;padding-top:.12em}
+.hero figure:after{content:"";position:absolute;inset:-15%;background:linear-gradient(151deg,transparent 42%,#ffd29438 49%,transparent 51%,#ffe4b42e 56%,transparent 64%);mix-blend-mode:soft-light;animation:sunlight 18s ease-in-out infinite alternate}
+@keyframes sunlight{from{transform:translate(-5%,-3%);opacity:.28}to{transform:translate(5%,3%);opacity:1}}
+.solar{width:clamp(128px,13vw,230px);height:auto;stroke-width:1.1;flex:none}
+.solar g{transition:transform .25s ease-out}
+.chapter{display:flex;align-items:center;gap:22px}
+.chapter .solar{width:128px}
+.collection figure{position:relative;background:#e5dfce}
+.collection img{object-position:center}
+.collection .preview{position:absolute;inset:0;opacity:0;transition:opacity .55s;transform:none}
+.collection .preview.on{opacity:1}
+figcaption{gap:12px}
+figcaption .plain{flex:none}
+#caption{display:grid;gap:4px;line-height:1.3}
+#caption b{font:400 clamp(18px,1.55vw,32px)/1.3 var(--roman)}
+#caption span{font-size:.88em}
+.collection figure{height:min(49vw,calc(93svh - 92px));min-height:28vw}
+.collection figcaption{min-height:86px}
+.preview:not(.on){visibility:hidden;transition:opacity .55s,visibility 0s .55s}
+.card strong{letter-spacing:-.032em;line-height:1.22}
+.card strong:after{margin-left:auto}
+#feature{touch-action:pan-y pinch-zoom}
+#feature figure:after{background:linear-gradient(90deg,#12190c85,transparent 46%)}
+#feature h2{font-size:12vw;line-height:1.22;letter-spacing:-.032em;text-shadow:0 2px 22px #17200c52}
+#feature .feature-copy>div{max-width:100%}
+.feature-copy>div [aria-live].change{animation:rise .75s cubic-bezier(.18,.7,.25,1)}
+@keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+#count{display:flex;align-items:baseline;gap:14px;font:400 16px var(--roman)}
+#count b{font:400 clamp(30px,3.8vw,78px)/1 var(--roman)}
+#count:before{content:"";width:5vw;height:1px;background:currentColor;opacity:.5;order:1;align-self:center}
+#count span{order:2}
+#scene{user-select:none;-webkit-user-drag:none}
+#skyline{width:clamp(160px,17vw,310px);height:auto;margin:2vw 0 .7vw;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+#aroma h2{font-size:8vw;margin:1.5vw 0 .6vw;line-height:1.18}
+#aroma h2.long{font-size:6.25vw}
+#aroma p{font-size:clamp(19px,2vw,40px);max-width:54vw}
+.sky:before{content:"";position:absolute;inset:0;background:var(--tone);mix-blend-mode:color;opacity:.72;mask-image:radial-gradient(ellipse 20% 39% at 75% 62%,transparent 35%,#000)}
+#orbit{width:168px;height:auto;margin:1.65vw 0 0}
+#cities{margin:1vw 0 1.6vw;gap:0 1.6vw}
+#cities button{white-space:nowrap}
+dialog{width:min(1020px,94vw);overscroll-behavior:contain}
+.detail figure{overflow:hidden}
+#photo{transition:scale .45s}
+#photo.compact{scale:.82}
+.copy{min-width:0;gap:18px;padding:60px 8% 44px}
+.copy h2{font-size:clamp(32px,3.25vw,52px);overflow-wrap:anywhere}
+#facts{width:100%;margin:0;font-size:.94em}
+#facts>div{display:grid;grid-template-columns:32% 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+#facts dt{color:#62664f}
+#facts dd{margin:0}
+#facts a,#source,#regular{text-decoration:underline;text-underline-offset:4px}
+#facts .controls{gap:18px;margin-block:-9px}
+#facts #volume:not(:has(button)){margin:0}
+#source,#regular{min-height:32px;border:0;font-size:.9em}
+@media(min-width:841px){
+#shop h2{font-size:4.7vw}
+.collection:has(.preview.on) figcaption{align-items:flex-start}
+}
+@media(max-width:840px){
+.collection figure{height:68vw;min-height:0}
+.collection img{object-position:50% 58%}
+#shop h2{font-size:9vw}
+.card strong{font-size:clamp(17px,4.55vw,32px)}
+.card.long strong{font-size:4.15vw}
+.collection figcaption{min-height:0}
+}
+@media(max-width:760px){
+h1{font-size:13.05vw}
+footer .serif{font-size:13vw}
+.hero .horizon{display:flex;bottom:15px;left:var(--edge);gap:10px}
+.horizon .solar{width:92px}
+.horizon small{font-size:10px}
+.chapter{gap:12px}
+.chapter .solar{width:88px}
+#feature h2{font-size:16.5vw}
+.feature-copy{gap:22px}
+.paging{top:auto;bottom:32px;margin:0}
+.feature-copy .chapter{width:100%}
+.feature-copy .chapter #count{margin-left:auto;gap:8px;font-size:13px}
+#count b{font-size:24px}
+.horizon{filter:drop-shadow(0 1px 3px #241309)}
+.hero figure:before{content:"";position:absolute;inset:80% 0 0;background:linear-gradient(transparent,#140e0680);z-index:1}
+#feature p{min-height:48px}
+#skyline{margin:20px auto 8px;width:154px}
+#aroma h2{font-size:13.6vw;margin:12px 0}
+#aroma h2.long{font-size:9.75vw}
+#aroma p{max-width:100%;min-height:2.6em}
+.sky:before{mask-image:radial-gradient(ellipse 27vw 30vw at 66% 38vw,transparent,#000)}
+#orbit{margin:8px auto 18px}
+#cities{gap:0 16px;margin:0 auto 20px}
+.copy{padding:24px 20px;gap:14px}
+.copy h2{font-size:clamp(28px,7vw,42px)}
+#facts>div{grid-template-columns:1fr;gap:6px}
+#facts dt{font-size:13px}
+#close{position:sticky;float:right;top:8px;margin:0 8px -44px 0}
+}
+
+</style></head>
+<body id="top">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></symbol>
+</defs></svg>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="links">Меню</button>
+<nav id="links"><a href="#shop">Средства</a><a href="#guide">Подбор</a><a href="#aroma">Свечи</a><a href="#gift">Подарки</a><a class="mobile" href="#order">Заказ и доставка</a></nav>
+<a class="seal" href="#top" aria-label="Viridis Eco, в начало"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M32 62V22m0 29Q29 36 18 32m14 19q3-15 14-19M32 35 21 24m11 11 11-11M32 23Q24 17 32 9q8 8 0 14ZM23 26q-9-1-8-9 9 0 8 9Zm18 0q9-1 8-9-9 0-8 9ZM21 34Q12 36 10 28q8-2 11 6Zm22 0q9 2 11-6-8-2-11 6ZM28 43q-9 2-12-4 8-3 12 4Zm8 0q9 2 12-4-8-3-12 4Z"/></svg></a>
+<nav><a href="#order">Заказ и доставка</a><a href="https://t.me/k_gyrdymova">Написать <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></nav>
+</header>
+<main>
+<section class="hero">
+<figure><img src="photos/hero.png" alt="Гель для посуды «Нежный» и спрей «Свежесть»" fetchpriority="high"></figure>
+<div class="intro"><h1>VIRIDIS ECO</h1><p>Средства для уборки и стирки из Краснодара</p>
+<a class="action" href="#shop">Выбрать средство <svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a></div>
+<div class="horizon"><span data-solar></span><small>Краснодар</small></div>
+<a class="next down" href="#shop" aria-label="К коллекции"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
+</section>
+<section id="shop">
+<div class="row"><h2>Средства для дома</h2><div id="filters" class="controls" role="group" aria-label="Назначение"></div></div>
+<div class="shelf">
+<div class="collection"><figure><img src="photos/daylight.png" alt="«Нежный» и «Свежесть» у кухонного окна" loading="lazy"><img class="preview" alt=""></figure>
+<figcaption class="row"><span id="caption">Коллекция Viridis Eco</span><a class="plain" href="#guide">Как выбрать? ↓</a></figcaption></div>
+<div id="grid" aria-live="polite"></div></div>
+<noscript><a href="https://t.me/viridiseco1">Каталог в Telegram</a></noscript>
+</section>
+<section id="feature" aria-label="Фотосерия средств">
+<figure><img id="scene" src="photos/37.jpg" alt=""></figure>
+<div class="feature-copy"><div class="chapter"><small>В фокусе</small><span data-solar></span><span id="count"></span></div>
+<div><div aria-live="polite"><h2 id="title"></h2><p id="subtitle"></p></div><button id="explore" class="link" aria-haspopup="dialog">О средстве <svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button></div>
+<div class="paging"><button class="next prev" aria-label="Предыдущее средство"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button><button class="next" aria-label="Следующее средство"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button></div></div>
+</section>
+<section id="guide"><div><small>Наука домашнего уюта</small><h2>Что нужно<br>очистить?</h2>
+<div id="tasks" role="group" aria-label="Поверхность или задача"></div></div>
+<div class="answer"><img id="choice" alt=""><div aria-live="polite"><h3 id="recommend"></h3><p id="tip"></p></div><button id="more" class="link" aria-haspopup="dialog">О средстве <svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button></div></section>
+<section id="mini"><img loading="lazy" src="photos/mini-sun.png" alt="Три миниатюры спреев по 100 мл"><div><div class="chapter"><small>На пробу</small><span data-solar></span></div><h2>100 мл</h2><p>Три средства в миниатюре<br><button data-item="0">«Свежесть»</button>, <button data-item="1">«АнтиЖир»</button> и <button data-item="3">«Блеск»</button>.</p><a id="sample" class="link">Уточнить наличие миниатюр <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></div></section>
+<section id="aroma"><div class="sky"></div><small>Коллекция свечей</small>
+<svg id="skyline" aria-hidden="true" viewBox="0 0 220 65"><path d="M1 59h218M25 63h170"/><path id="landmark"/></svg>
+<div aria-live="polite"><h2 id="city"></h2><p id="notes"></p></div>
+<div id="orbit" data-solar></div>
+<div id="cities" class="controls" role="group" aria-label="Аромат свечи"></div>
+<a id="candle" class="link">Уточнить наличие свечи <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></section>
+<section id="gift"><img src="photos/41.jpg" alt="Пример новогоднего набора с открыткой и миниатюрами" loading="lazy">
+<div><small>Сезонная коллекция</small><h2>В подарок</h2><p>В новогоднем наборе — четыре миниатюры спреев, крем-баттер для рук и мыло в форме снежинки. На открытке можно оставить своё поздравление.</p>
+<a class="link" href="https://t.me/viridis_eco/1762">Рассмотреть набор <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="link" id="offer">Уточнить, какие наборы есть сейчас <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></div></section>
+<section id="order"><div><small>Viridis Eco · Краснодар</small><h2>Заказ и доставка</h2>
+<a class="action" href="https://t.me/k_gyrdymova">Написать в Telegram <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></div>
+<div><details open><summary>Как заказать?</summary><p>Напишите нам в Telegram. Укажите название средства, объём и ваш город. Мы проверим наличие и сообщим стоимость.</p></details>
+<details><summary>Как получить заказ?</summary><p>В Краснодаре можно договориться о встрече. Если нужна доставка в другой город, напишите нам в Telegram, чтобы узнать сроки и стоимость.</p></details>
+<details><summary>Где посмотреть состав?</summary><p>В карточке средства нажмите «Запросить в Telegram». Если у средства несколько ароматов, укажите в сообщении нужный вариант.</p></details>
+<details><summary>Где найти отзывы и фото до и после?</summary><p>Откройте комментарии под фотографией средства в <a href="https://t.me/viridiseco1">каталоге Telegram</a>.</p></details>
+<details><summary>Где посмотреть свечи и аромасаше?</summary><p>В канале Viridis Eco есть <a href="https://t.me/viridis_eco/1709">коллекция свечей</a> и <a href="https://t.me/viridis_eco/1731">аромасаше в мешочке</a>.</p></details></div>
+</section></main>
+<footer><nav><a href="#shop">Средства</a><a href="https://t.me/viridis_eco">Telegram <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a><a href="https://vk.ru/viridis_eco">ВКонтакте <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a><a href="#top">Наверх ↑</a></nav><div class="serif" aria-hidden="true">VIRIDIS ECO</div></footer>
+<dialog aria-labelledby="name"><button id="close" aria-label="Закрыть">×</button><div class="detail">
+<figure><img id="photo" alt=""><button id="angle"></button></figure>
+<div class="copy"><small id="kind"></small><h2 id="name"></h2><dl id="facts">
+<div><dt>Назначение</dt><dd id="description"></dd></div>
+<div><dt>Ароматы</dt><dd id="scent"></dd></div>
+<div><dt>Ограничения</dt><dd id="limit"></dd></div>
+<div><dt id="unit">Объём</dt><dd id="volume" class="controls" role="group" aria-labelledby="unit"></dd></div>
+<div><dt>Состав</dt><dd><a id="ingredients">Запросить в Telegram ↗</a></dd></div>
+</dl>
+<a id="regular" hidden class="link"></a><a id="source" class="link">Подробнее в Telegram <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="action" id="ask">Уточнить цену и наличие <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></div></div></dialog>
+<script>
+const products=[
+ ['fresh','Свежесть','Для индукционных панелей и фасадов','Кухня','Для индукционных панелей, зеркал и кухонных фасадов. Ароматы на выбор — пихта, бергамот и чайное дерево.','100 и 500 мл',37],
+ ['antizhir','АнтиЖир','Для духовок и решёток','Кухня','Спрей для удаления жира. Не подходит для индукционных панелей.','Есть пробник 100 мл',36],
+ ['shik','Шик','От известкового налёта','Ванная','Для удаления мыльного и известкового налёта, следов ржавчины.','',33],
+ ['blesk','Блеск','Для акриловых ванн','Ванная','Средство для ухода за акриловыми поверхностями.','100 и 500 мл',34],
+ ['nezhny','Нежный','Гель для посуды','Посуда','Для мытья посуды в тёплой или холодной воде.','250 и 500 мл',39],
+ ['bum','Бум','Отбеливатель','Стирка','Для стирки и удаления пятен.','1 кг',38],
+ ['laundry-travel','Гель для стирки','Дорожный формат','Стирка','Гель для стирки белья в поездке.','',1543],
+ ['soap-travel','Хозяйственное мыло','Дорожный формат','Стирка','Мыло для ручной стирки в поездке.','',1543]
+]
+const cities=[
+ ['Санкт-Петербург','Корица, мандарин, хвоя и имбирный пряник','#573d30'],
+ ['Москва','Цитрус и персик','#704332'],
+ ['Краснодар','Цветок хлопка и лаванда','#444936'],
+ ['Сочи','Морская соль и бриз','#354d51'],
+ ['Калининград','Шалфей и мята','#31483c']
+]
+const $=selector=>document.querySelector(selector)
+const chat=subject=>'https://t.me/k_gyrdymova?text='+encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, цену и наличие. Меня интересует '+subject+'.')
+const picture=i=>'photos/'+products[i][0]+'.png'
+const original=i=>'photos/'+products[i][6]+'.jpg'
+function fade(element){
+  element.classList.remove('change')
+  void element.offsetWidth
+  element.classList.add('change')
+}
+function controls(box,labels,start,select){
+  box.replaceChildren()
+  labels.forEach((text,i)=>{
+    const button=document.createElement('button')
+    button.textContent=text
+    if(box.id==='tasks') button.append($('.intro .arrow').cloneNode(true))
+    button.onclick=()=>{
+      for(const other of box.children) other.setAttribute('aria-pressed',String(other===button))
+      select(i)
+    }
+    box.append(button)
+  })
+  box.children[start].click()
+}
+// Сохраняем выбранный формат в черновике. Переход открывает чат без отправки.
+const modal=$('dialog')
+function show(i,mini=false){
+  const [file,name,kind,category,description,size,id]=products[i]
+  $('#name').textContent=name
+  $('#kind').textContent=category+' · '+String(i+1).padStart(2,'0')+' / 08'
+  $('#description').textContent=description.split('. ')[0]+(description.includes('. ')?'.':'')
+  $('#scent').parentElement.hidden=i!==0
+  $('#scent').textContent=i===0?'Пихта, бергамот, чайное дерево':''
+  $('#limit').parentElement.hidden=i!==1
+  $('#limit').textContent=i===1?'Не подходит для индукционных панелей.':''
+  const formats=i===1?['Спрей','100 мл']:size.includes(' и ')?size.replace(' мл','').split(' и ').map(x=>x+' мл'):[size]
+  const volume=$('#volume'), photo=$('#photo'), angle=$('#angle')
+  volume.parentElement.hidden=!size
+  $('#unit').textContent=i===5?'Масса':i===1?'Формат':'Объём'
+  let selected, real
+  function renderPhoto(){
+    const sample=selected==='100 мл'
+    photo.src=real?original(i):sample?'photos/mini-sun.png':picture(i)
+    photo.alt=sample&&!real?'Миниатюры по 100 мл — Свежесть, АнтиЖир и Блеск':name
+    photo.classList.toggle('compact',!real&&selected==='250 мл')
+    angle.hidden=id===1543
+    angle.textContent=real?(sample?'Миниатюры':'Студийный кадр'):'Фото из каталога'
+    fade(photo)
+  }
+  angle.onclick=()=>{real=!real;renderPhoto()}
+  function update(value){
+    selected=value
+    real=false
+    const subject='«'+name+'»'+(id===1543?', дорожный формат':'')+(value&&value!=='Спрей'?', '+value:'')
+    $('#ask').href=chat(subject)
+    $('#ingredients').href='https://t.me/k_gyrdymova?text='+encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, состав средства '+subject+'.')
+    renderPhoto()
+  }
+  const initialFormat=mini?'100 мл':'500 мл'
+  if(formats.length>1) controls(volume,formats,Math.max(0,formats.indexOf(initialFormat)),index=>update(formats[index]))
+  else {volume.textContent=size;update(size)}
+  $('#source').href='https://t.me/'+(id===1543?'viridis_eco/':'viridiseco1/')+id
+  $('#regular').hidden=id!==1543
+  if(id===1543){
+    $('#regular').href='https://t.me/viridis_eco/'+(i===6?1737:1537)
+    $('#regular').textContent=i===6?'Гель с лавандой под заказ ↗':'Хозяйственное мыло 100 г ↗'
+  }
+  modal.showModal()
+  modal.scrollTop=0
+}
+$('#close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal) modal.close()}
+// Два слоя позволяют сменить кадр только после загрузки фотографии.
+const preview=$('.preview'), caption=$('#caption')
+let previewIndex=-1
+function present(i){
+  if(i===previewIndex) return
+  previewIndex=i
+  if(i<0){preview.classList.remove('on');caption.textContent='Коллекция Viridis Eco';return}
+  const [file,name,kind]=products[i]
+  const frame=new Image()
+  frame.onload=()=>{
+    if(previewIndex!==i)return
+    if(preview.classList.contains('on')&&!reduced.matches){
+      const previous=preview.cloneNode()
+      previous.alt=''
+      preview.after(previous)
+      previous.animate([{opacity:1},{opacity:0}],{duration:480}).onfinish=()=>previous.remove()
+    }
+    preview.src=frame.src
+    preview.alt=name
+    preview.classList.add('on')
+    caption.innerHTML='<b>0'+(i+1)+' / 08  ·  '+name+'</b><span>'+kind+'</span>'
+  }
+  frame.src=i===5?'photos/bum-sun.png':i<6?original(i):picture(i)
+}
+$('#grid').addEventListener('pointerleave',()=>present(-1))
+$('#grid').addEventListener('focusout',e=>{if(!$('#grid').contains(e.relatedTarget))present(-1)})
+const groups=['Все','Кухня','Ванная','Посуда','Стирка']
+controls($('#filters'),groups,0,index=>{
+  const grid=$('#grid')
+  present(-1)
+  grid.replaceChildren()
+  products.forEach(([file,name,kind,group,description,size,id],i)=>{
+    if(index && group!==groups[index]) return
+    const card=document.createElement('button')
+    card.className=i===7?'card long':'card'
+    card.setAttribute('aria-haspopup','dialog')
+    card.innerHTML='<span class="pair"><img loading="lazy" alt="" src="'+picture(i)+'">'+
+      '</span><strong>'+name+'</strong><span class="info">'+kind+(size?' · '+size:'')+'</span>'
+    const inspect=()=>{if(innerWidth>840)present(i)}
+    card.onpointerenter=inspect
+    card.onfocus=inspect
+    card.onclick=()=>show(i)
+    grid.append(card)
+  })
+  fade(grid)
+})
+let current=0
+function feature(step){
+  current=(current+step+6)%6
+  const i=[0,4,2,5,3,1][current]
+  $('#feature').style.backgroundColor=['#28321e','#654832','#314139','#463f34','#4c4940','#343825'][i]
+  $('#scene').src=i===5?'photos/bum-sun.png':original(i)
+  $('#title').textContent=products[i][1]
+  $('#subtitle').textContent=products[i][2]
+  $('#count').innerHTML='<b>0'+(current+1)+'</b><span>06</span>'
+  $('#count').setAttribute('aria-label',(current+1)+' из 6')
+  fade($('#count'))
+  $('#explore').onclick=()=>show(i)
+  fade($('#scene'))
+  fade($('#title').parentElement)
+}
+feature(0)
+$('.prev').onclick=()=>feature(-1)
+$('.paging button:last-child').onclick=()=>feature(1)
+let gesture
+$('#feature').addEventListener('pointerdown',e=>{
+  if(e.isPrimary&&!e.target.closest('button'))gesture={x:e.clientX,y:e.clientY,id:e.pointerId}
+})
+$('#feature').addEventListener('pointercancel',()=>gesture=null)
+$('#feature').addEventListener('pointerup',e=>{
+  if(gesture?.id!==e.pointerId)return
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y
+  gesture=null
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6)feature(dx<0?1:-1)
+})
+const tasks=['Индукционная панель','Духовка и решётки','Известковый налёт','Акриловая ванна','Посуда','Пятна на ткани']
+controls($('#tasks'),tasks,0,i=>{
+  $('#tasks').children[i].dataset.result='→ '+products[i][1]
+  $('#choice').src=picture(i)
+  $('#recommend').textContent=products[i][1]
+  $('#tip').textContent=i?products[i][4]:'Для индукционной панели подойдёт «Свежесть». «АнтиЖир» использовать нельзя.'
+  $('#more').onclick=()=>show(i)
+  fade($('#choice'))
+})
+for(const button of document.querySelectorAll('[data-item]')) button.onclick=()=>show(+button.dataset.item,true)
+$('#sample').href=chat('миниатюра средства объёмом 100 мл')
+$('#offer').href=chat('подарочный набор')
+// Линейные силуэты городов над названием свечи.
+const skylines=[
+  // Разведённый мост и шпиль
+  'M6 59V46h21v13m-18-9h15M28 59V41l7-7 7 7v18m-14-14h14M48 59V32h9V19l4-7 4 7v13h9v27M61 12V1m-4 23h8M45 32h32M53 39v14m8-14v14m8-14v14M77 54h16l27-27 3 3-27 28m-8 1v-5m73 5v-5l-24-27-3 3 24 28m3-4h52M167 50V38h8v12m-10-12q6-19 12 0m-6-10v-6m11 28V37h23v13m-18-9v5m6-5v5m6-5v5',
+  // Кремлёвская башня и купола
+  'M4 59V47h8v4h8v-4h8v4h8v-4h8v4h8v-4h8v12M60 59V34h22v25M58 34h26l-5-7H63zM65 27l6-20 6 20M71 7V2m-3 3h6M76 43a5 5 0 1 1-10 0 5 5 0 1 1 10 0M82 51h18v8m0 0V39h13v20m-13-20q-6-7 6-16 13 9 7 16m-7-16v-5M113 59V30h16v29m-19-29 11-22 11 22m-11-22V3m8 56V41h15v18m-15-18q-6-7 7-16 14 9 8 16m-8-16v-5M144 51h14V40h24v19m-24-19 12-9 12 9m-17 6v8m9-8v8m8-4h28v9',
+  // Александровская арка
+  'M6 59V48h39v11M12 52h26M48 59V40h21v19M46 40l12-9 12 9M71 59V27h10v32M70 27l6-16 6 16M76 11V6M81 32h58M82 27l28-16 28 16zM110 11V5m-3 3h6M139 59V27h10v32m-11-32 6-16 6 16M144 11V6M87 59V35h46v24M94 59V49a16 12 0 0 1 32 0v10m-28 0v-9a12 10 0 0 1 24 0v9M151 59V40h21v19m-22-19 12-9 12 9M175 59V48h39v11m-32-7h25',
+  // Морской вокзал и волны
+  'M3 53q6-4 12 0t12 0t12 0m-20-5h22L27 31v17m-3-12-8 12h8M47 54V41h47v13M44 41h50M51 41v-5h43m-39 9v9m10-9v9m10-9v9m10-9v9M94 54V28h24v26M91 28h30l-15-9zM106 19V2M98 22v-6m16 6v-6M100 54V38a6 6 0 0 1 12 0v16M118 36h43v5m-43 0h50m-4 0v13m-38-9v9m10-9v9m10-9v9m10-9v9M42 54h130m4-1q6-4 12 0t12 0t12 0M162 33l20-13 30 19',
+  // Собор и остроконечные крыши
+  'M5 59V45l11-12 11 12v14m-17-12h11m6 12V40l12-12 12 12v19M34 43v8m9-8v8M58 59V36h17v23M56 36l10-17 11 17m-11-17v-6M75 59V26h17v33M73 26 83 5l11 21M83 5V1m-4 32a4 4 0 1 0 8 0 4 4 0 1 0-8 0M92 26h46l14 17H92m57 0v16m-49-12v8m10-8v8m10-8v8m10-8v8m10-8v8M155 59V45l12-15 12 15v14m-18-12h12m6 12V39l12-15 12 15v20m-18-16v9m11-9v9m7-3h12'
+]
+controls($('#cities'),cities.map(c=>c[0]),2,i=>{
+  const [name,notes,tone]=cities[i]
+  $('#aroma').style.setProperty('--tone',tone)
+  $('#landmark').setAttribute('d',skylines[i])
+  fade($('#skyline'))
+  $('#city').textContent=name
+  $('#city').classList.toggle('long',i===0)
+  $('#notes').textContent=notes
+  $('#candle').href=chat('свеча «'+name+'»')
+  fade($('#city').parentElement)
+  fade($('#orbit'))
+})
+function menu(open){
+  $('header').classList.toggle('open',open)
+  $('#menu').setAttribute('aria-expanded',String(open))
+  $('#menu').textContent=open?'Закрыть':'Меню'
+}
+$('#menu').onclick=()=>menu(!$('header').classList.contains('open'))
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('header').classList.contains('open')){menu(false);$('#menu').focus()}})
+$('header').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('header').contains(e.relatedTarget)) menu(false)})
+// Только две глубины. Ограничиваем сдвиг запасом изображения и сохраняем обычную прокрутку.
+const motion=matchMedia('(prefers-reduced-motion:no-preference) and (min-width:841px)')
+const photos=[$('.hero img'),$('.collection img')]
+const horizons=[...document.querySelectorAll('[data-solar]')].map((host,i)=>{
+  host.innerHTML='<svg class="solar" viewBox="0 0 168 42" aria-hidden="true"><path d="M1 34H167M53 38H115M72 41H96"/><svg width="168" height="34" overflow="hidden"><g><circle r="10"/><path d="M0-15v-4M-15 0h-4M15 0h4M-10-10l-3-3M10-10l3-3M-10 10l-3 3M10 10l3 3"/></g></svg></svg>'
+  return {section:host.closest('section'),sun:host.querySelector('g'),phase:[0,.48,.76,1][i]}
+})
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+function daylight(){
+  const end=$('#aroma').getBoundingClientRect().top+scrollY
+  const progress=Math.min(1,Math.max(0,scrollY/Math.max(1,end)))
+  for(const {section,sun,phase} of horizons){
+    const rect=section.getBoundingClientRect()
+    if(rect.top>innerHeight||rect.bottom<0)continue
+    const t=reduced.matches?phase:progress
+    sun.setAttribute('transform','translate('+(24+120*t)+' '+(34-15*Math.sin(Math.PI*t))+')')
+  }
+}
+let pending=false
+function parallax(){
+  pending=false
+  daylight()
+  const offset=$('.collection figure').getBoundingClientRect().top
+  const height=photos[1].clientHeight
+  const drift=[Math.min(scrollY*.025,photos[0].clientHeight*.012),Math.max(-1,Math.min(1,(innerHeight/2-offset-height/2)/innerHeight))*height*.055]
+  photos.forEach((photo,i)=>photo.style.setProperty('--drift',(motion.matches?drift[i]:0)+'px'))
+}
+function schedule(){
+  if(!pending){ pending=true; requestAnimationFrame(parallax) }
+}
+addEventListener('scroll',schedule,{passive:true})
+addEventListener('resize',schedule)
+reduced.addEventListener('change',schedule)
+motion.addEventListener('change',schedule)
+parallax()
+</script></body></html>
