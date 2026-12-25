@@ -252,7 +252,14 @@ html{scroll-behavior:auto}
 #tasks button{flex-wrap:wrap}
 }
 @media(min-width:761px) and (max-width:950px){header{height:64px}.intro p{text-wrap:balance}.hero{min-height:0;height:60vw}.horizon{bottom:1.4vw}.intro p{margin:12px 0 16px}}
-@media(max-width:760px){.hero img{object-position:100% 50%;transform:none}.collection img{transform:none}.hero figure{height:97vw}}
+@media(max-width:760px){.hero img{object-position:100% 50%}.hero figure{height:97vw}}
+@media(max-width:840px) and (prefers-reduced-motion:no-preference){
+  .hero img{transform:translateY(var(--drift,0px)) scale(1.04)}
+  .collection img{transform:translateY(var(--drift,0px)) scale(1.10)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero img,.collection img{transform:none}
+}
 /* Солнечный свет и линия горизонта */
 h1{font-size:7.65vw;letter-spacing:-.018em}
 h2,h3,.copy h2{line-height:1.15;letter-spacing:-.03em}
@@ -839,7 +846,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('header').classList.contains('open')){menu(false);$('#menu').focus()}})
 $('header').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('header').contains(e.relatedTarget)) menu(false)})
 // Только две глубины. Ограничиваем сдвиг запасом изображения и сохраняем обычную прокрутку.
-const motion=matchMedia('(prefers-reduced-motion:no-preference) and (min-width:841px)')
+const mobile=matchMedia('(max-width:840px)')
 const photos=[$('.hero img'),$('.collection img')]
 const horizons=[...document.querySelectorAll('[data-solar]')].map((host,i)=>{
   host.innerHTML='<svg class="solar" viewBox="0 0 168 42" aria-hidden="true"><path d="M1 34H167M53 38H115M72 41H96"/><svg width="168" height="34" overflow="hidden"><g><circle r="10"/><path d="M0-15v-4M-15 0h-4M15 0h4M-10-10l-3-3M10-10l3-3M-10 10l-3 3M10 10l3 3"/></g></svg></svg>'
@@ -868,8 +875,16 @@ function parallax(){
   daylight()
   const offset=$('.collection figure').getBoundingClientRect().top
   const height=photos[1].clientHeight
-  const drift=[Math.min(scrollY*.025,photos[0].clientHeight*.012),Math.max(-1,Math.min(1,(innerHeight/2-offset-height/2)/innerHeight))*height*.055]
-  photos.forEach((photo,i)=>photo.style.setProperty('--drift',(motion.matches?drift[i]:0)+'px'))
+  const heroHeight=photos[0].clientHeight
+  const clamp=value=>Math.max(-1,Math.min(1,value))
+  const drift=mobile.matches ? [
+    heroHeight*.015*Math.max(0,clamp(scrollY/Math.max(1,photos[0].parentElement.getBoundingClientRect().bottom+scrollY))),
+    height*.035*clamp((innerHeight-2*offset-height)/(innerHeight+height))
+  ] : [
+    Math.min(scrollY*.025,heroHeight*.012),
+    clamp((innerHeight/2-offset-height/2)/innerHeight)*height*.055
+  ]
+  photos.forEach((photo,i)=>photo.style.setProperty('--drift',(reduced.matches?0:drift[i])+'px'))
 }
 function schedule(){
   if(!pending){ pending=true; requestAnimationFrame(parallax) }
@@ -877,6 +892,6 @@ function schedule(){
 addEventListener('scroll',schedule,{passive:true})
 addEventListener('resize',schedule)
 reduced.addEventListener('change',schedule)
-motion.addEventListener('change',schedule)
+mobile.addEventListener('change',schedule)
 parallax()
 </script></body></html>
